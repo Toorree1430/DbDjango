@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Eliminar Persona</title>
+</head>
+<body>
+    </h2><b>¿Are you sure do you want delete this user?</b></h2>
+    <div>id Persona: {{persona.id}}</div>
+    <div>Nombre:{{persona.nombre}}</div>
+    <div>Apellido:{{persona.apellido}}</div>
+    <div>Email:{{persona.email}}</div>
+  <div>Calle: {{ persona.domicilio.calle }}</div>
+  <div>No_Calle: {{ persona.domicilio.no_calle }}</div>
+  <div>Country: {{ persona.domicilio.pais }}</div>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+        <a href="{% url 'inicio' %}">Cancelar</a>
+    </form>
+</body>
+</html>

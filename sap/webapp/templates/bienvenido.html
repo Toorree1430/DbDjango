@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Administration System</title>
+  </head>
+  <body>
+    <h1>Welcome to my administration system.</h1>
+
+    <div>
+      <p>{{ msg1 }}</p>
+      <p>Total personas: {{ no_personas }}</p>
+    </div>
+
+    <div>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Mail</th>
+            <th>Details</th>
+            <th>Edit</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for persona in personas %}
+          <tr>
+            <td>{{ persona.id }}</td>
+            <td>{{persona.nombre}} {{ persona.apellido }}</td>
+            <td>{{ persona.email }}</td>
+            <td><a href="detalle_persona/{{persona.id}}">See details</a></td>
+            <td><a href="editar_persona/{{persona.id}}">Edit</a></td>
+            <td><a href="eliminar_persona/{{persona.id}}">Delete</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div>
+      <a href="nueva_persona">Add someone</a> | <a href="nuevo_domicilio">Add addresses</a>
+    </div>
+  </body>
+</html>

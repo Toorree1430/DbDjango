@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle</title>
+    <link rel="stylesheet" href="/">
+</head>
+<body>
+    <h1>Detalle persona</h1>
+    <div>id Persona: {{persona.id}}</div>
+    <div>Nombre:{{persona.nombre}}</div>
+    <div>Apellido:{{persona.apellido}}</div>
+    <div>Email:{{persona.email}}</div>
+  <div>Calle: {{ persona.domicilio.calle }}</div>
+  <div>No_Calle: {{ persona.domicilio.no_calle }}</div>
+  <div>Country: {{ persona.domicilio.pais }}</div>
+
+    <a href={% url "inicio" %}> Main page</a>
+</body>
+</html>
