@@ -1,19 +1,53 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit person</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Edit person</title>
+        <link rel="stylesheet" href="{% static 'webapp/css/bienvenido.css' %}">
+        <style>
+            .form-card {
+                max-width: 700px;
+                margin: 20px auto;
+                padding: 18px;
+                border-radius: 8px;
+                background: #fff;
+                box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+                font-family: sans-serif;
+            }
+            .form-row { margin: 10px 0; }
+            .form-row label { display:block; margin-bottom:6px; color:#333; font-weight:600; }
+            .form-row input, .form-row textarea, .form-row select {
+                width:100%; padding:8px 10px; border:1px solid #dcdcdc; border-radius:4px;
+                box-sizing:border-box;
+            }
+        </style>
 </head>
 <body>
-    <form method="POST">
-        <h1>Edit Persona</h1>
-        <table>
-            {{formaPersona}}
-        </table>
-       <button type="submit">Send</button> 
-       {% csrf_token %}
-    </form>
+            <div class="card">
+                <h1>Edit Persona</h1>
+                <form method="POST">
+                    {% csrf_token %}
+                    {% for field in formaPersona %}
+                        <div class="form-row">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="field-errors">{{ field.errors }}</div>
+                            {% endif %}
+                            {% if field.help_text %}
+                                <small class="help-text">{{ field.help_text }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <p style="margin-top:12px;">
+                        <button class="btn btn-primary" type="submit">Guardar</button>
+                        <a class="btn btn-secondary" href="{% url 'inicio' %}">Cancelar</a>
+                    </p>
+                </form>
+            </div>
     
 </body>
 </html>

@@ -1,21 +1,45 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Detalle</title>
-    <link rel="stylesheet" href="/">
+    <link rel="stylesheet" href="{% static 'webapp/css/bienvenido.css' %}">
+    <style>
+      /* Pequeños estilos en línea para la tarjeta de detalle */
+      .detalle-card {
+        max-width: 700px;
+        margin: 20px auto;
+        padding: 18px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        font-family: sans-serif;
+      }
+      .detalle-row { margin: 8px 0; }
+      .detalle-label { color: #555; font-weight: 600; margin-right: 8px; }
+    </style>
 </head>
 <body>
-    <h1>Detalle persona</h1>
-    <div>id Persona: {{persona.id}}</div>
-    <div>Nombre:{{persona.nombre}}</div>
-    <div>Apellido:{{persona.apellido}}</div>
-    <div>Email:{{persona.email}}</div>
-  <div>Calle: {{ persona.domicilio.calle }}</div>
-  <div>No_Calle: {{ persona.domicilio.no_calle }}</div>
-  <div>Country: {{ persona.domicilio.pais }}</div>
+    <div class="card">
+      <h1>Detalle persona</h1>
+      <div class="detalle-row"><span class="detalle-label">ID:</span>{{ persona.id }}</div>
+      <div class="detalle-row"><span class="detalle-label">Nombre:</span>{{ persona.nombre }}</div>
+      <div class="detalle-row"><span class="detalle-label">Apellido:</span>{{ persona.apellido }}</div>
+      <div class="detalle-row"><span class="detalle-label">Email:</span>{{ persona.email }}</div>
+      {% if persona.domicilio %}
+        <hr>
+        <div class="detalle-row"><span class="detalle-label">Calle:</span>{{ persona.domicilio.calle }}</div>
+        <div class="detalle-row"><span class="detalle-label">No.:</span>{{ persona.domicilio.no_calle }}</div>
+        <div class="detalle-row"><span class="detalle-label">País:</span>{{ persona.domicilio.pais }}</div>
+      {% endif %}
 
-    <a href={% url "inicio" %}> Main page</a>
+      <p style="margin-top:14px;">
+        <a class="btn btn-secondary" href="{% url 'inicio' %}">Volver</a>
+        <a class="btn btn-primary" href="{% url 'editar_persona' persona.id %}">Editar</a>
+        <a class="btn btn-danger" href="{% url 'eliminar_persona' persona.id %}">Eliminar</a>
+      </p>
+    </div>
 </body>
 </html>

@@ -1,23 +1,35 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Eliminar Persona</title>
+        <meta charset="UTF-8">
+        <title>Eliminar Persona</title>
+        <link rel="stylesheet" href="{% static 'webapp/css/bienvenido.css' %}">
+        <style>
+            .confirm-msg { font-weight:700; color:#c43a2b; margin-bottom:12px; }
+            .detalle-row { margin:6px 0; }
+        </style>
 </head>
 <body>
-    </h2><b>¿Are you sure do you want delete this user?</b></h2>
-    <div>id Persona: {{persona.id}}</div>
-    <div>Nombre:{{persona.nombre}}</div>
-    <div>Apellido:{{persona.apellido}}</div>
-    <div>Email:{{persona.email}}</div>
-  <div>Calle: {{ persona.domicilio.calle }}</div>
-  <div>No_Calle: {{ persona.domicilio.no_calle }}</div>
-  <div>Country: {{ persona.domicilio.pais }}</div>
+        <div class="card">
+            <h1>Eliminar Persona</h1>
+            <p class="confirm-msg">¿Estás seguro que quieres eliminar este registro?</p>
+            <div class="detalle-row">id Persona: {{persona.id}}</div>
+            <div class="detalle-row">Nombre: {{persona.nombre}}</div>
+            <div class="detalle-row">Apellido: {{persona.apellido}}</div>
+            <div class="detalle-row">Email: {{persona.email}}</div>
+            {% if persona.domicilio %}
+                <hr>
+                <div class="detalle-row">Calle: {{ persona.domicilio.calle }}</div>
+                <div class="detalle-row">No_Calle: {{ persona.domicilio.no_calle }}</div>
+                <div class="detalle-row">País: {{ persona.domicilio.pais }}</div>
+            {% endif %}
 
-    <form method="POST">
-        {% csrf_token %}
-        <button type="submit">Sí, eliminar</button>
-        <a href="{% url 'inicio' %}">Cancelar</a>
-    </form>
+            <form method="POST" style="margin-top:12px;">
+                {% csrf_token %}
+                <button class="btn btn-danger" type="submit">Sí, eliminar</button>
+                <a class="btn btn-secondary" href="{% url 'inicio' %}">Cancelar</a>
+            </form>
+        </div>
 </body>
 </html>

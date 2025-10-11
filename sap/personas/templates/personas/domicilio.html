@@ -1,19 +1,32 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nuevo</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nuevo Domicilio</title>
+        <link rel="stylesheet" href="{% static 'webapp/css/bienvenido.css' %}">
 </head>
 <body>
-    <form method="POST">
-        <h1>Agregar Persona</h1>
-        <table>
-            {{formadomicilio}}
-        </table>
-       <button type="submit">Send</button> 
-       {% csrf_token %}
-    </form>
-    
+        <div class="card">
+            <h1>Agregar Domicilio</h1>
+            <form method="POST">
+                {% csrf_token %}
+                {% for field in formadomicilio %}
+                    <div class="form-row">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="field-errors">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <p style="margin-top:12px;">
+                    <button class="btn btn-primary" type="submit">Guardar</button>
+                    <a class="btn btn-secondary" href="{% url 'inicio' %}">Cancelar</a>
+                </p>
+            </form>
+        </div>
 </body>
 </html>

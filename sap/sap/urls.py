@@ -27,10 +27,10 @@ urlpatterns = [
     path('',bienvenido, name='inicio'),
     path('despedida.html',despedirse),
     path('contacto',contacto),
-    path('detalle_persona/<int:id>',detallePersona),
-    path('nueva_persona',nuevaPersona),
-    path('editar_persona/<int:id>', editarPersona),
+    path('detalle_persona/<int:id>', detallePersona, name='detalle_persona'),
+    path('nueva_persona', nuevaPersona, name='nueva_persona'),
+    path('editar_persona/<int:id>', editarPersona, name='editar_persona'),
     path('eliminar_persona/<int:id>/', views.eliminarPersona, name='eliminar_persona'),
-    path('nuevo_domicilio', nuevoDomicilio )
+    path('nuevo_domicilio', nuevoDomicilio, name='nuevo_domicilio')
     
 ]

@@ -1,46 +1,44 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Administration System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Tabla de Personas</title>
+    <link rel="stylesheet" href="{% static 'webapp/css/bienvenido.css' %}" />
   </head>
   <body>
     <h1>Welcome to my administration system.</h1>
+    <p>
+      <a class="btn btn-primary" href="{% url 'nueva_persona' %}">Crear nueva persona</a>
+      <a class="btn btn-secondary" href="{% url 'nuevo_domicilio' %}">Agregar domicilio</a>
+    </p>
 
-    <div>
-      <p>{{ msg1 }}</p>
-      <p>Total personas: {{ no_personas }}</p>
-    </div>
-
-    <div>
-      <table border="1">
-        <thead>
-          <tr>
-            <th>Id</th>
-            <th>Name</th>
-            <th>Mail</th>
-            <th>Details</th>
-            <th>Edit</th>
-            <th>Delete</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for persona in personas %}
-          <tr>
-            <td>{{ persona.id }}</td>
-            <td>{{persona.nombre}} {{ persona.apellido }}</td>
-            <td>{{ persona.email }}</td>
-            <td><a href="detalle_persona/{{persona.id}}">See details</a></td>
-            <td><a href="editar_persona/{{persona.id}}">Edit</a></td>
-            <td><a href="eliminar_persona/{{persona.id}}">Delete</a></td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-
-    <div>
-      <a href="nueva_persona">Add someone</a> | <a href="nuevo_domicilio">Add addresses</a>
-    </div>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Email</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for persona in personas %}
+        <tr>
+          <td>{{ persona.id }}</td>
+          <td>{{ persona.nombre }}</td>
+          <td>{{ persona.apellido }}</td>
+          <td>{{ persona.email }}</td>
+          <td>
+            <a class="btn btn-secondary" href="{% url 'detalle_persona' persona.id %}">Detalle</a>
+            <a class="btn btn-primary" href="{% url 'editar_persona' persona.id %}">Editar</a>
+            <a class="btn btn-danger" href="{% url 'eliminar_persona' persona.id %}">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </body>
 </html>
