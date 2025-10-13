@@ -103,3 +103,13 @@ h1 {
     width:100%; padding:8px 10px; border:1px solid #dcdcdc; border-radius:4px;
     box-sizing:border-box;
 }
+
+/* Fondo global acorde a la paleta */
+body {
+    background: linear-gradient(180deg, #f7f9f8 0%, #eef6f4 50%, #eaf3ef 100%);
+    color: #222;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Ajustes para que las tarjetas resalten sobre el fondo */
+.card { background: linear-gradient(180deg, #ffffff 0%, #fcfffc 100%); }
